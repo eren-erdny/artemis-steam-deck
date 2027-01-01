@@ -1216,7 +1216,7 @@ Flickable {
                     ToolTip.delay: 1000
                     ToolTip.timeout: 5000
                     ToolTip.visible: hovered
-                    ToolTip.text: qsTr("Scales the stream resolution. Useful for improving performance on lower-end devices or increasing quality on high-DPI displays.")
+                    ToolTip.text: qsTr("Scales the stream from the selected resolution or the matched Steam Deck display. For example, 75% of 1280×800 gives 960×600.")
                 }
 
                 Row {

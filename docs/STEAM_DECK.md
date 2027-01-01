@@ -100,6 +100,12 @@ not changed. Detection failure leaves those saved choices unchanged. LCD and OLE
 are not inferred from 90 Hz; the client derives whatever mode is currently active,
 including integer or fractional rates represented by Vibertemis's milli-Hz parser.
 
+**Enable Resolution Scaling** applies once to the matched output, or to the
+saved resolution if matching is off or unavailable. For example, 75% of
+1280×800 requests 960×600 at the same refresh rate. To match the stream
+exactly, leave Apollo's per-app scale at 100% and its display override blank.
+Start a fresh session to check the resulting virtual display mode.
+
 ### Startup readiness and recovery
 
 A successful `/launch` or `/resume` response may contain the RTSP session URL in

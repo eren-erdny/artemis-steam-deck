@@ -4,6 +4,7 @@
 #include <functional>
 
 #include <QByteArray>
+#include <QSize>
 
 namespace VirtualDisplayLaunchPolicy {
 
@@ -120,6 +121,7 @@ DeckDisplayResolution resolveSteamDeckNativeDisplay(
     int detectedWidth,
     int detectedHeight,
     double detectedRefreshHz);
+QSize streamSize(QSize baseSize, bool scalingEnabled, int percent);
 bool explicitHdrCanStart(bool hdrEnabled,
                         bool clientSupports10Bit,
                         bool hostSupports10Bit);

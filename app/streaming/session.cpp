@@ -814,19 +814,6 @@ bool Session::initialize()
     m_StreamConfig.width = m_Preferences->width;
     m_StreamConfig.height = m_Preferences->height;
 
-    // Artemis Apollo integration: Apply resolution scaling if enabled
-    if (m_Preferences->enableResolutionScaling && m_Preferences->resolutionScaleFactor != 100) {
-        // Apply scaling factor to resolution
-        m_StreamConfig.width = (m_StreamConfig.width * m_Preferences->resolutionScaleFactor) / 100;
-        m_StreamConfig.height = (m_StreamConfig.height * m_Preferences->resolutionScaleFactor) / 100;
-        
-        SDL_LogInfo(SDL_LOG_CATEGORY_APPLICATION,
-                    "Applied resolution scaling factor %d%%: %dx%d -> %dx%d",
-                    m_Preferences->resolutionScaleFactor,
-                    m_Preferences->width, m_Preferences->height,
-                    m_StreamConfig.width, m_StreamConfig.height);
-    }
-
     int x, y, width, height;
     getWindowDimensions(x, y, width, height);
 
@@ -901,10 +888,18 @@ bool Session::initialize()
                 "Video bitrate: %d kbps",
                 m_StreamConfig.bitrate);
 
-    if (!applySteamDeckNativeDisplay()) {
-        // Steam Deck native display matching is unavailable on this host;
-        // fall back to saved resolution/refresh without an info-level log so
-        // we don't spam non-Deck sessions.
+    // Use the saved mode if Gamescope detection is unavailable.
+    applySteamDeckNativeDisplay();
+    const QSize baseSize(m_StreamConfig.width, m_StreamConfig.height);
+    const QSize streamSize = VirtualDisplayLaunchPolicy::streamSize(
+        baseSize, m_Preferences->enableResolutionScaling, m_Preferences->resolutionScaleFactor);
+    if (streamSize != baseSize) {
+        m_StreamConfig.width = streamSize.width();
+        m_StreamConfig.height = streamSize.height();
+        SDL_LogInfo(SDL_LOG_CATEGORY_APPLICATION,
+                    "Applied stream scale %d%%: %dx%d -> %dx%d",
+                    m_Preferences->resolutionScaleFactor, baseSize.width(), baseSize.height(),
+                    m_StreamConfig.width, m_StreamConfig.height);
     }
 
     RAND_bytes(reinterpret_cast<unsigned char*>(m_StreamConfig.remoteInputAesKey),

@@ -28,6 +28,8 @@ private slots:
     void maxConnectionAttemptsIsBoundedOnlyForNonNvidiaVirtualDisplay();
     void deckNativeDisplayPolicy_data();
     void deckNativeDisplayPolicy();
+    void streamScaleUsesEffectiveDisplay();
+    void streamScaleRespectsSettingsAndAlignment();
     void steamDeckIdentityRecognizesLcdAndOledBoards();
     void steamDeckModelClassifiesLcdAndOled();
     void explicitHdrPolicyRequiresHostAndClient10Bit();
@@ -157,6 +159,33 @@ void VirtualDisplayLaunchTest::deckNativeDisplayPolicy()
     QCOMPARE(result.width, expectedWidth);
     QCOMPARE(result.height, expectedHeight);
     QCOMPARE(result.protocolFps, expectedProtocolFps);
+}
+
+void VirtualDisplayLaunchTest::streamScaleUsesEffectiveDisplay()
+{
+    using namespace VirtualDisplayLaunchPolicy;
+    for (bool match : {false, true}) {
+        const auto mode = resolveSteamDeckNativeDisplay(
+            match, true, true, true, 1920, 1080, 60000, 1280, 800, 90.0);
+        const QSize scaled = streamSize(QSize(mode.width, mode.height), true, 75);
+        QCOMPARE(scaled, match ? QSize(960, 600) : QSize(1440, 810));
+        QCOMPARE(mode.protocolFps, match ? 90000 : 60000);
+    }
+}
+
+void VirtualDisplayLaunchTest::streamScaleRespectsSettingsAndAlignment()
+{
+    using VirtualDisplayLaunchPolicy::streamSize;
+    const QSize deck(1280, 800);
+    QCOMPARE(streamSize(deck, false, 75), deck);
+    QCOMPARE(streamSize(deck, true, 100), deck);
+    QCOMPARE(streamSize(deck, true, 0), deck);
+    QCOMPARE(streamSize(deck, true, 201), deck);
+    QCOMPARE(streamSize(deck, true, 50), QSize(640, 400));
+    QCOMPARE(streamSize(deck, true, 105), QSize(1344, 840));
+    QCOMPARE(streamSize(deck, true, 200), QSize(2560, 1600));
+    QCOMPARE(streamSize(QSize(1920, 1080), true, 55), QSize(1056, 594));
+    QCOMPARE(streamSize(QSize(1366, 768), true, 65), QSize(886, 498));
 }
 
 void VirtualDisplayLaunchTest::steamDeckIdentityRecognizesLcdAndOledBoards()

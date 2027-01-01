@@ -7,6 +7,14 @@ REPOSITORY_ROOT = pathlib.Path(__file__).resolve().parents[3]
 
 
 class UpstreamPortContractTests(unittest.TestCase):
+    def test_stream_scaling_is_applied_once_after_display_matching(self):
+        session = (REPOSITORY_ROOT / "app/streaming/session.cpp").read_text(encoding="utf-8")
+        http = (REPOSITORY_ROOT / "app/backend/nvhttp.cpp").read_text(encoding="utf-8")
+        self.assertLess(session.index("applySteamDeckNativeDisplay();"),
+                        session.index("VirtualDisplayLaunchPolicy::streamSize("))
+        self.assertIn('"&mode="+QString::number(streamConfig->width)', http)
+        self.assertNotIn("&scaleFactor=", http)
+
     def test_xcb_platform_always_selects_sdl_x11_driver(self):
         source = (REPOSITORY_ROOT / "app/main.cpp").read_text(encoding="utf-8")
 

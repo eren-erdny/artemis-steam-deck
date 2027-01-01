@@ -203,7 +203,8 @@ NvHTTP::startApp(QString verb,
     // Get streaming preferences for Apollo parameters
     StreamingPreferences* prefs = StreamingPreferences::get();
     
-    // Build base parameters - prefer UUID when available, fallback to appId
+    // mode already carries the scaled stream size. Apollo's scaleFactor
+    // would apply a second, independent scale to the host display.
     QString baseParams = "appid="+QString::number(appId)+
                         "&mode="+QString::number(streamConfig->width)+"x"+
                         QString::number(streamConfig->height)+"x";
@@ -267,11 +268,6 @@ NvHTTP::startApp(QString verb,
     if (prefs->useVirtualDisplay) {
         allParams += "&virtualDisplay=1";
         qInfo() << "Requesting virtual display from Apollo server";
-    }
-    
-    if (prefs->enableResolutionScaling && prefs->resolutionScaleFactor != 100) {
-        allParams += "&scaleFactor=" + QString::number(prefs->resolutionScaleFactor);
-        qInfo() << "Requesting resolution scaling:" << prefs->resolutionScaleFactor << "%";
     }
     
     // Add Limelight parameters

@@ -3,6 +3,7 @@
 #include "settings/refreshrateparser.h"
 
 #include <algorithm>
+#include <limits>
 #include <thread>
 
 namespace VirtualDisplayLaunchPolicy {
@@ -188,6 +189,24 @@ DeckDisplayResolution resolveSteamDeckNativeDisplay(
     resolution.height = detectedHeight;
     resolution.protocolFps = protocolFps;
     return resolution;
+}
+
+QSize streamSize(QSize baseSize, bool scalingEnabled, int percent)
+{
+    // Use the slider's range, including when reading older saved preferences.
+    if (!scalingEnabled || percent == 100 || percent < 50 || percent > 200) {
+        return baseSize;
+    }
+
+    const qint64 width = qint64(baseSize.width()) * percent / 100;
+    const qint64 height = qint64(baseSize.height()) * percent / 100;
+    if (width < 2 || height < 2 || width > (std::numeric_limits<int>::max)() ||
+            height > (std::numeric_limits<int>::max)()) {
+        return baseSize;
+    }
+
+    // 4:2:0 video needs even dimensions on both axes.
+    return QSize(int(width) & ~1, int(height) & ~1);
 }
 
 bool explicitHdrCanStart(bool hdrEnabled,
