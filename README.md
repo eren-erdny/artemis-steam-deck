@@ -2,6 +2,16 @@
 
 An AI-enhanced Artemis/Moonlight client built for Steam Deck and Vibepollo-compatible streaming.
 
+> **Steam Deck fork · eren-erdny**
+>
+> Download this fork's build from [GitHub Actions](https://github.com/eren-erdny/artemis-steam-deck/actions).
+> Choose a successful run for your branch and commit, then download the
+> `artemis-flatpak-…` artifact. Extract the ZIP and run
+> `sha256sum --check *.flatpak.sha256` in the extracted folder before opening
+> the Flatpak in Discover. The package shares the Vibertemis application ID
+> and can replace an existing installation. In-app updates are disabled for
+> fork builds. The release links below point to upstream Vibertemis.
+
 Sam Elamin maintains Vibertemis, a Steam Deck-focused fork of [upstream Artemis](https://github.com/wjbeckett/artemis), originally created by William Beckett.
 
 Vibertemis connects to GameStream-compatible [Apollo](https://github.com/ClassicOldSong/Apollo) and [Sunshine](https://github.com/LizardByte/Sunshine) hosts and implements the precise refresh-request fields that Vibepollo checks. The public name is new, but established Artemis IDs, settings keys, executable names, URL handling, and rolling-download filenames stay in place. Those compatibility identities preserve settings, pairings, and integrations that address the app by ID; they do not rename an installed app bundle, Dock alias, or path-based script automatically.

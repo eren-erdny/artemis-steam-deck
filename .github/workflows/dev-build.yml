@@ -1,4 +1,7 @@
-name: Development Build
+name: Steam Deck Flatpak
+
+# The Steam Deck fork uses the existing verified Flatpak job. Keep upstream
+# jobs for syncing, but skip other platforms and releases in this fork.
 
 # This workflow handles development builds with intelligent build skipping:
 # - Feature branches: Build artifacts, no releases (testing only)  
@@ -46,11 +49,14 @@ jobs:
   setup-version:
     name: Setup Version
     runs-on: ubuntu-latest
+    env:
+      FORCE_BUILD: ${{ github.event_name == 'workflow_dispatch' || github.ref_name == 'main' || github.ref_name == 'master' }}
     outputs:
       version: ${{ steps.version.outputs.version }}
       numeric_version: ${{ steps.version.outputs.numeric_version }}
       is_prerelease: ${{ steps.version.outputs.is_prerelease }}
       should_build: ${{ steps.check-changes.outputs.should_build }}
+      build_other_platforms: ${{ github.repository != 'eren-erdny/artemis-steam-deck' && steps.check-changes.outputs.should_build == 'true' }}
       release_needed: ${{ steps.release-guard.outputs.release_needed }}
     steps:
       - name: Checkout
@@ -63,10 +69,9 @@ jobs:
         env:
           HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
-          # Always build on main/master branch (releases)
-          if [[ "${{ github.ref_name }}" == "main" || "${{ github.ref_name }}" == "master" ]]; then
+          if [[ "$FORCE_BUILD" == "true" ]]; then
             echo "should_build=true" >> $GITHUB_OUTPUT
-            echo "Always building on main/master branch for release"
+            echo "Build requested manually or on the default branch"
             exit 0
           fi
           
@@ -134,7 +139,7 @@ jobs:
           BASE_VERSION=$(cat app/version.txt | tr -d '\n\r')
           
           # Get branch info
-          BRANCH_NAME="${{ github.ref_name }}"
+          BRANCH_NAME="$GITHUB_REF_NAME"
           BRANCH_SANITIZED=$(echo "$BRANCH_NAME" | sed 's/[^a-zA-Z0-9._-]/-/g')
           
           # Get commit info
@@ -203,7 +208,7 @@ jobs:
   compile-sanity:
     name: Compile Sanity (macOS + Linux)
     needs: setup-version
-    if: needs.setup-version.outputs.should_build == 'true'
+    if: needs.setup-version.outputs.build_other_platforms == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -278,7 +283,7 @@ jobs:
     name: Windows x64 Portable Build
     needs: setup-version
     runs-on: windows-latest
-    if: needs.setup-version.outputs.should_build == 'true'
+    if: needs.setup-version.outputs.build_other_platforms == 'true'
 
     steps:
     - name: Checkout
@@ -398,7 +403,7 @@ jobs:
     name: Windows ARM64 Portable Build
     needs: setup-version
     runs-on: windows-11-arm
-    if: needs.setup-version.outputs.should_build == 'true'
+    if: needs.setup-version.outputs.build_other_platforms == 'true'
     
     steps:
     - name: Checkout
@@ -552,7 +557,7 @@ jobs:
   build-windows-msi-components:
     name: Windows ${{ matrix.architecture }} MSI Component
     needs: setup-version
-    if: needs.setup-version.outputs.should_build == 'true'
+    if: needs.setup-version.outputs.build_other_platforms == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -696,7 +701,7 @@ jobs:
     name: Windows Universal Installer
     needs: [setup-version, build-windows-msi-components]
     runs-on: windows-latest
-    if: needs.setup-version.outputs.should_build == 'true'
+    if: needs.setup-version.outputs.build_other_platforms == 'true'
 
     steps:
     - name: Checkout
@@ -809,7 +814,7 @@ jobs:
     name: macOS Development Build
     needs: setup-version
     runs-on: macos-latest
-    if: needs.setup-version.outputs.should_build == 'true'
+    if: needs.setup-version.outputs.build_other_platforms == 'true'
     
     steps:
     - name: Checkout
@@ -947,7 +952,7 @@ jobs:
     name: Linux Development Build
     needs: setup-version
     runs-on: ubuntu-22.04
-    if: needs.setup-version.outputs.should_build == 'true'
+    if: needs.setup-version.outputs.build_other_platforms == 'true'
     
     steps:
     - name: Checkout
@@ -1486,6 +1491,10 @@ jobs:
 
   build-flatpak-dev:
     name: Flatpak Development Build
+    timeout-minutes: 90
+    concurrency:
+      group: steam-deck-flatpak-${{ github.ref }}
+      cancel-in-progress: true
     needs: setup-version
     runs-on: ubuntu-24.04
     if: needs.setup-version.outputs.should_build == 'true'
@@ -1646,6 +1655,17 @@ jobs:
           exit "$status"
         fi
     
+    - name: Checksum Steam Deck bundle
+      env:
+        VERSION: ${{ needs.setup-version.outputs.version }}
+      run: |
+        bundle="artemis-flatpak-$VERSION.flatpak"
+        sha256sum "$bundle" > "$bundle.sha256"
+        sha256sum --check "$bundle.sha256"
+        echo "### Steam Deck Flatpak" >> "$GITHUB_STEP_SUMMARY"
+        echo "Commit: \`$GITHUB_SHA\`" >> "$GITHUB_STEP_SUMMARY"
+        echo "SHA-256: \`$(cut -d ' ' -f1 "$bundle.sha256")\`" >> "$GITHUB_STEP_SUMMARY"
+
     - name: Upload Flatpak Development Artifacts
       uses: actions/upload-artifact@v4
       with:
@@ -1653,8 +1673,10 @@ jobs:
         name: artemis-flatpak-${{ needs.setup-version.outputs.version }}
         path: |
           artemis-flatpak-${{ needs.setup-version.outputs.version }}.flatpak
+          artemis-flatpak-${{ needs.setup-version.outputs.version }}.flatpak.sha256
           flatpak-build-info.json
           artemis-smoke.log
+        if-no-files-found: error
         retention-days: 30
 
   publish-steam-deck-release:
@@ -2175,7 +2197,7 @@ jobs:
     name: Raspberry Pi ARM64 Development Build
     needs: setup-version
     runs-on: ubuntu-22.04-arm
-    if: needs.setup-version.outputs.should_build == 'true'
+    if: needs.setup-version.outputs.build_other_platforms == 'true'
     
     steps:
     - name: Checkout
