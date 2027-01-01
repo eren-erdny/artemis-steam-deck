@@ -563,14 +563,15 @@ UpdateResult<UpdateFileStore::OpenVerifiedFile> PendingUpdateStore::finalizeAndV
                        QStringLiteral("The downloaded update checksum does not match"));
     }
 
-    const QString source = temporary->fileName();
-    temporary->setAutoRemove(false);
-    temporary->close();
-    if (!QFile::rename(source, destination)) {
-        QFile::remove(source);
+    // QTemporaryFile may keep its native handle even after close(). Let
+    // the owner perform the rename, then keep the file past its lifetime.
+    if (!temporary->rename(destination)) {
+        discardTemporary(temporary);
         return failure(UpdateError::IoFailure,
                        QStringLiteral("Unable to finalize the update file"));
     }
+    temporary->setAutoRemove(false);
+    temporary->close();
 
     const UpdateResult<OpenVerifiedFile> verified =
         openAndVerify(destination, candidate.flatpak.size, candidate.flatpak.sha256);
@@ -826,9 +827,8 @@ QString PendingUpdateStore::finalPath(const RollingUpdateCandidate &candidate) c
     if (canonicalRoot.isEmpty()) {
         return QString();
     }
-    return canonicalRoot + QDir::separator()
-        + QStringLiteral("artemis-steam-deck-%1.flatpak")
-              .arg(candidate.sourceCommit.left(12));
+    return QDir(canonicalRoot).filePath(
+        QStringLiteral("artemis-steam-deck-%1.flatpak").arg(candidate.sourceCommit.left(12)));
 }
 
 QString PendingUpdateStore::recordPath() const
@@ -894,9 +894,5 @@ void PendingUpdateStore::discardTemporary(
     if (!temporary) {
         return;
     }
-    const QString path = temporary->fileName();
-    temporary->close();
-    if (!path.isEmpty()) {
-        QFile::remove(path);
-    }
+    temporary->remove();
 }

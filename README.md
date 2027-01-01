@@ -4,6 +4,8 @@ An AI-enhanced Artemis/Moonlight client built for Steam Deck and Vibepollo-compa
 
 > **Steam Deck fork · eren-erdny**
 >
+> [Установка, сборка и проверка обновлений на русском](docs/STEAM_DECK_RU.md)
+>
 > [Download the verified Steam Deck release](https://github.com/eren-erdny/artemis-steam-deck/releases/tag/steam-deck-latest)
 > or follow the [installation and update guide](docs/STEAM_DECK_QUICK_START.md).
 > Only builds from this fork's `main` branch follow this update channel.

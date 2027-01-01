@@ -417,16 +417,16 @@ public:
             result.message = QStringLiteral("wrong size");
             return result;
         }
-        temporary->setAutoRemove(false);
         const QString finalPath =
             root.path() + QStringLiteral("/artemis-steam-deck-")
             + candidate.sourceCommit.left(12) + QStringLiteral(".flatpak");
-        temporary->close();
         QFile::remove(finalPath);
-        if (!QFile::rename(temporary->fileName(), finalPath)) {
+        if (!temporary->rename(finalPath)) {
             result.error = UpdateError::IoFailure;
             return result;
         }
+        temporary->setAutoRemove(false);
+        temporary->close();
         QSharedPointer<QFile> file(new QFile(finalPath));
         if (!file->open(QIODevice::ReadOnly)) {
             result.error = UpdateError::IoFailure;
@@ -1514,14 +1514,13 @@ void AutoUpdateTest::secureUpdateFiles()
 
     probe.available = candidate.flatpak.size
         + PendingUpdateStore::safetyMarginBytes();
-    const UpdateResult<QSharedPointer<QTemporaryFile>> created =
+    UpdateResult<QSharedPointer<QTemporaryFile>> created =
         store.createDownload(candidate.flatpak.size);
     QVERIFY(created.ok);
     QVERIFY(created.value);
     QVERIFY(created.value->isOpen());
     const QString temporaryPath = QFileInfo(created.value->fileName()).absoluteFilePath();
-    QVERIFY(temporaryPath.startsWith(QFileInfo(downloads).canonicalFilePath()
-                                     + QDir::separator()));
+    QCOMPARE(QFileInfo(temporaryPath).absolutePath(), QFileInfo(downloads).canonicalFilePath());
     QVERIFY(QFileInfo(temporaryPath).fileName().startsWith(
         QStringLiteral(".vibertemis-update-")));
     QVERIFY(temporaryPath.endsWith(QStringLiteral(".part")));
@@ -1537,9 +1536,11 @@ void AutoUpdateTest::secureUpdateFiles()
     QCOMPARE(QFileInfo(finalized.value.canonicalPath).fileName(),
              QStringLiteral("artemis-steam-deck-bbbbbbbbbbbb.flatpak"));
     QVERIFY(!QFileInfo::exists(temporaryPath));
+    created.value.reset();
+    QVERIFY(QFileInfo::exists(finalized.value.canonicalPath));
+    finalized.value.file->close();
 
 #ifdef Q_OS_UNIX
-    finalized.value.file->close();
     const UpdateResult<QSharedPointer<QTemporaryFile>> racePart =
         store.createDownload(candidate.flatpak.size);
     QVERIFY(racePart.ok);
@@ -1600,6 +1601,7 @@ void AutoUpdateTest::secureUpdateFiles()
         store.finalizeAndVerify(validPart, candidate);
     QVERIFY(first.ok);
     first.value.file->close();
+    validPart.reset();
 
     QSharedPointer<QTemporaryFile> duplicatePart = writePart(QByteArray(payload.size(), 'x'));
     QVERIFY(duplicatePart);
