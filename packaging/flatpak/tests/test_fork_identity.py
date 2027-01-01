@@ -13,18 +13,18 @@ from xml.etree import ElementTree
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 UPSTREAM_REPOSITORY = "wjbeckett/artemis"
-FORK_REPOSITORY = "samelamin/vibertemis"
+FORK_REPOSITORY = "eren-erdny/artemis-steam-deck"
 OBSOLETE_FORK_REPOSITORY = "samelamin/artemis"
 
 FORK_README_DISTRIBUTION_ROUTES = {
-    "build badge": "https://github.com/samelamin/vibertemis/actions/workflows/dev-build.yml/badge.svg?branch=codex%2Fsteam-deck",
-    "build actions": "https://github.com/samelamin/vibertemis/actions/workflows/dev-build.yml?query=branch%3Acodex%2Fsteam-deck",
-    "download badge": "https://img.shields.io/github/downloads/samelamin/vibertemis/total",
-    "clone command": "git clone https://github.com/samelamin/vibertemis.git",
-    "release downloads": "https://github.com/samelamin/vibertemis/releases",
-    "rolling Flatpak": "https://github.com/samelamin/vibertemis/releases/download/steam-deck-latest/artemis-steam-deck.flatpak",
-    "rolling checksum": "https://github.com/samelamin/vibertemis/releases/download/steam-deck-latest/artemis-steam-deck.flatpak.sha256",
-    "atomic bundle": "https://github.com/samelamin/vibertemis/releases/download/steam-deck-latest/artemis-steam-deck-bundle.tar.gz",
+    "build badge": "https://github.com/eren-erdny/artemis-steam-deck/actions/workflows/dev-build.yml/badge.svg?branch=main",
+    "build actions": "https://github.com/eren-erdny/artemis-steam-deck/actions/workflows/dev-build.yml?query=branch%3Amain",
+    "download badge": "https://img.shields.io/github/downloads/eren-erdny/artemis-steam-deck/total",
+    "clone command": "git clone https://github.com/eren-erdny/artemis-steam-deck.git",
+    "release downloads": "https://github.com/eren-erdny/artemis-steam-deck/releases",
+    "rolling Flatpak": "https://github.com/eren-erdny/artemis-steam-deck/releases/download/steam-deck-latest/artemis-steam-deck.flatpak",
+    "rolling checksum": "https://github.com/eren-erdny/artemis-steam-deck/releases/download/steam-deck-latest/artemis-steam-deck.flatpak.sha256",
+    "atomic bundle": "https://github.com/eren-erdny/artemis-steam-deck/releases/download/steam-deck-latest/artemis-steam-deck-bundle.tar.gz",
 }
 
 README_FORK_ATTRIBUTION = (
@@ -379,17 +379,17 @@ class ForkIdentityTests(unittest.TestCase):
     def test_runtime_and_distribution_routes_use_the_fork(self):
         expected_routes = {
             "app/backend/autoupdatechecker.cpp":
-                "https://api.github.com/repos/samelamin/vibertemis/releases",
+                "https://api.github.com/repos/eren-erdny/artemis-steam-deck/releases",
             "app/deploy/linux/com.artemis_desktop.Artemis.appdata.xml": (
                 '<url type="homepage">https://github.com/samelamin/vibertemis</url>',
                 '<url type="bugtracker">https://github.com/samelamin/vibertemis/issues</url>',
             ),
             "packaging/flatpak/com.artemisdesktop.ArtemisDesktopDev.metainfo.xml": (
-                '<url type="homepage">https://github.com/samelamin/vibertemis</url>',
+                '<url type="homepage">https://github.com/eren-erdny/artemis-steam-deck</url>',
                 '<url type="bugtracker">https://github.com/samelamin/vibertemis/issues</url>',
             ),
             "app/gui/main.qml":
-                'Qt.openUrlExternally("https://github.com/samelamin/vibertemis/releases")',
+                'Qt.openUrlExternally("https://github.com/eren-erdny/artemis-steam-deck/releases")',
             "wix/ArtemisSetup/Bundle.wxs":
                 'UpdateUrl="https://github.com/samelamin/vibertemis/releases"',
             "wix/MoonlightSetup/Bundle.wxs":
@@ -1560,7 +1560,7 @@ class ForkIdentityTests(unittest.TestCase):
         self.assertIn("    needs: [setup-version, build-flatpak-dev]", job)
         exact_gate = (
             "    if: >-\n"
-            "      github.repository == 'samelamin/vibertemis' &&\n"
+            "      github.repository == 'eren-erdny/artemis-steam-deck' &&\n"
             "      github.ref == 'refs/heads/main' &&\n"
             "      needs.setup-version.outputs.should_build == 'true'\n"
         )

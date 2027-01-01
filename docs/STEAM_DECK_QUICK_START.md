@@ -31,7 +31,7 @@ cd "$VIBERTEMIS_INSTALL_DIR"
 printf 'Install files will be retained in: %s\n' "$VIBERTEMIS_INSTALL_DIR"
 curl --fail --location --retry 3 \
   --output artemis-steam-deck-bundle.tar.gz \
-  https://github.com/samelamin/vibertemis/releases/download/steam-deck-latest/artemis-steam-deck-bundle.tar.gz
+  https://github.com/eren-erdny/artemis-steam-deck/releases/download/steam-deck-latest/artemis-steam-deck-bundle.tar.gz
 VIBERTEMIS_ARCHIVE_MEMBERS="$(tar -tzf "artemis-steam-deck-bundle.tar.gz" | LC_ALL=C sort)"
 VIBERTEMIS_EXPECTED_MEMBERS="$(
   printf '%s\n' \
@@ -128,6 +128,13 @@ Steam's standard gamepad template. Confirm D-pad, sticks, `A`, `B`, and the
 Steam on-screen keyboard before changing controller mappings.
 
 ## Update from inside Vibertemis
+
+This fork tracks [steam-deck-latest](https://github.com/eren-erdny/artemis-steam-deck/releases/tag/steam-deck-latest)
+in `eren-erdny/artemis-steam-deck`. Install that release manually once if your
+current build uses another repository or reports channel `none`. The app uses
+the same ID as upstream. Back up `~/.var/app/com.artemisdesktop.ArtemisDesktopDev`
+before switching. The client checks on startup and retries after 30 minutes
+when no update was found or the check failed.
 
 A verified rolling build checks the maintained release for a strictly newer
 source commit. It does not interrupt a stream or open a dialog by itself.

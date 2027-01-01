@@ -525,7 +525,7 @@ class UpdaterQmlContractTests(unittest.TestCase):
             workflow_env,
             re.compile(
                 r"VIBERTEMIS_UPDATE_CHANNEL:\s*>-.*?"
-                r"github\.repository\s*==\s*'samelamin/vibertemis'.*?"
+                r"github\.repository\s*==\s*'eren-erdny/artemis-steam-deck'.*?"
                 r"github\.ref\s*==\s*'refs/heads/main'.*?"
                 r"'stable'\s*\|\|\s*'none'",
                 re.DOTALL,
@@ -544,7 +544,7 @@ class UpdaterQmlContractTests(unittest.TestCase):
         ]
         for token in (
             "id: flatpak_identity",
-            'GITHUB_REPOSITORY" == "samelamin/vibertemis',
+            'GITHUB_REPOSITORY" == "eren-erdny/artemis-steam-deck',
             'GITHUB_REF" == "refs/heads/main',
             "channel=rolling",
             "sequence=$GITHUB_RUN_ID",
@@ -1035,7 +1035,7 @@ class UpdaterQmlContractTests(unittest.TestCase):
             'VIBERTEMIS_INSTALL_DIR="$(mktemp -d '
             '"$HOME/Downloads/vibertemis-install.XXXXXX")"',
             'cd "$VIBERTEMIS_INSTALL_DIR"',
-            "https://github.com/samelamin/vibertemis/releases/download/"
+            "https://github.com/eren-erdny/artemis-steam-deck/releases/download/"
             "steam-deck-latest/artemis-steam-deck-bundle.tar.gz",
             'VIBERTEMIS_ARCHIVE_MEMBERS="$(tar -tzf '
             '"artemis-steam-deck-bundle.tar.gz"',
@@ -1396,7 +1396,7 @@ class UpdateManifestGeneratorTests(unittest.TestCase):
             },
             "published_at": "2026-07-23T14:25:53Z",
             "release_id": "9007199254740993",
-            "repository": "samelamin/vibertemis",
+            "repository": "eren-erdny/artemis-steam-deck",
             "schema": 1,
             "source_commit": "a" * 40,
             "tag": "steam-deck-latest",

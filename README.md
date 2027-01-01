@@ -4,22 +4,21 @@ An AI-enhanced Artemis/Moonlight client built for Steam Deck and Vibepollo-compa
 
 > **Steam Deck fork · eren-erdny**
 >
-> Download this fork's build from [GitHub Actions](https://github.com/eren-erdny/artemis-steam-deck/actions).
-> Choose a successful run for your branch and commit, then download the
-> `artemis-flatpak-…` artifact. Extract the ZIP and run
-> `sha256sum --check *.flatpak.sha256` in the extracted folder before opening
-> the Flatpak in Discover. The package shares the Vibertemis application ID
-> and can replace an existing installation. In-app updates are disabled for
-> fork builds. The release links below point to upstream Vibertemis.
+> [Download the verified Steam Deck release](https://github.com/eren-erdny/artemis-steam-deck/releases/tag/steam-deck-latest)
+> or follow the [installation and update guide](docs/STEAM_DECK_QUICK_START.md).
+> Only builds from this fork's `main` branch follow this update channel.
+> If your current build reports channel `none`, install the release once
+> manually. This replaces any installation with the same Vibertemis ID.
 
 Sam Elamin maintains Vibertemis, a Steam Deck-focused fork of [upstream Artemis](https://github.com/wjbeckett/artemis), originally created by William Beckett.
 
 Vibertemis connects to GameStream-compatible [Apollo](https://github.com/ClassicOldSong/Apollo) and [Sunshine](https://github.com/LizardByte/Sunshine) hosts and implements the precise refresh-request fields that Vibepollo checks. The public name is new, but established Artemis IDs, settings keys, executable names, URL handling, and rolling-download filenames stay in place. Those compatibility identities preserve settings, pairings, and integrations that address the app by ID; they do not rename an installed app bundle, Dock alias, or path-based script automatically.
 
-[![Steam Deck branch build](https://github.com/samelamin/vibertemis/actions/workflows/dev-build.yml/badge.svg?branch=codex%2Fsteam-deck)](https://github.com/samelamin/vibertemis/actions/workflows/dev-build.yml?query=branch%3Acodex%2Fsteam-deck)
-[![Downloads](https://img.shields.io/github/downloads/samelamin/vibertemis/total)](https://github.com/samelamin/vibertemis/releases)
+[![Steam Deck branch build](https://github.com/eren-erdny/artemis-steam-deck/actions/workflows/dev-build.yml/badge.svg?branch=main)](https://github.com/eren-erdny/artemis-steam-deck/actions/workflows/dev-build.yml?query=branch%3Amain)
+[![Downloads](https://img.shields.io/github/downloads/eren-erdny/artemis-steam-deck/total)](https://github.com/eren-erdny/artemis-steam-deck/releases)
 
-The workflow badge links to branch runs, but a green docs-only run can skip platform builds. Before treating CI as evidence, open the run for the exact commit and confirm the relevant job actually ran and passed—especially `Flatpak Development Build` for Steam Deck packages and `macOS Development Build` for Apple Silicon packages.
+For a published build, check that both `Flatpak Development Build` and
+`Publish verified Steam Deck Flatpak` passed for the same commit.
 
 ## Installing on Steam Deck? Start here
 
@@ -53,7 +52,7 @@ The name follows the convention used by [Nonary/Vibepollo](https://github.com/No
 
 ## Steam Deck port
 
-The `codex/steam-deck` branch includes:
+The Steam Deck client includes:
 
 - a tracked Flatpak manifest whose network sources are pinned to exact commits, using the KDE 6.10 runtime;
 - compatible pinned Flatpak builds of FFmpeg, libplacebo, SDL3, SDL2-compat, SDL2_ttf, and dav1d;
@@ -77,15 +76,14 @@ The app appears publicly as **Vibertemis**, but the Flatpak ID remains
 `flatpak run com.artemisdesktop.ArtemisDesktopDev`. The compatibility download
 names remain:
 
-- [direct Flatpak](https://github.com/samelamin/vibertemis/releases/download/steam-deck-latest/artemis-steam-deck.flatpak)
-- [SHA-256 sidecar](https://github.com/samelamin/vibertemis/releases/download/steam-deck-latest/artemis-steam-deck.flatpak.sha256)
-- [atomic Flatpak-plus-checksum archive](https://github.com/samelamin/vibertemis/releases/download/steam-deck-latest/artemis-steam-deck-bundle.tar.gz)
+- [direct Flatpak](https://github.com/eren-erdny/artemis-steam-deck/releases/download/steam-deck-latest/artemis-steam-deck.flatpak)
+- [SHA-256 sidecar](https://github.com/eren-erdny/artemis-steam-deck/releases/download/steam-deck-latest/artemis-steam-deck.flatpak.sha256)
+- [atomic Flatpak-plus-checksum archive](https://github.com/eren-erdny/artemis-steam-deck/releases/download/steam-deck-latest/artemis-steam-deck-bundle.tar.gz)
 
-This beta is a single-file bundle, not a Flatpak repository, so `flatpak
-update` alone cannot discover replacements. A rolling build can instead
-download and verify a newer maintained bundle inside Vibertemis, then ask the
-user to complete installation visibly in Discover from Desktop Mode. The app
-does not install silently or claim that Discover finished.
+The client checks this fork at startup and periodically. Choose **Update**
+to download, verify and install a newer build, then restart the client.
+The standalone bundle uses this in-app update path in both Gaming Mode
+and Desktop Mode. It has no Flatpak remote for `flatpak update`.
 
 ## macOS development build
 
@@ -154,7 +152,7 @@ Follow the [Steam Deck setup and validation guide](docs/STEAM_DECK.md), then rep
 - HDR requires a real end-to-end HDR host, encoder, network, decoder, Gamescope/display, and content test.
 - Real streaming against Vibepollo, Apollo, and Sunshine still needs beta testers; unit and package checks do not establish live-host compatibility by themselves.
 - The locally verified native arm64 `Vibertemis.app` and `Vibertemis-0.6.7.dmg` are unsigned and unnotarized. The verifier passed the app and mounted DMG, including linkage, plist, `lipo`, and two Cocoa smoke launches, but no real-host stream was run.
-- CI runs in the renamed `samelamin/vibertemis` repository. Inspect the exact commit's `Flatpak Development Build` and `macOS Development Build` jobs; do not infer package verification from the overall badge color.
+- This fork builds the Steam Deck Flatpak only. Other platform notes describe upstream builds.
 
 ## Roadmap
 
@@ -164,13 +162,13 @@ Other candidates—not commitments or implemented features—are clipboard file 
 
 ## Downloads and source builds
 
-Fork-owned development downloads are on [GitHub Releases](https://github.com/samelamin/vibertemis/releases). The branch workflow also retains versioned Actions artifacts for traceability.
+Fork-owned development downloads are on [GitHub Releases](https://github.com/eren-erdny/artemis-steam-deck/releases). The branch workflow also retains versioned Actions artifacts for traceability.
 
 Clone with submodules:
 
 ```bash
-git clone https://github.com/samelamin/vibertemis.git
-cd vibertemis
+git clone https://github.com/eren-erdny/artemis-steam-deck.git
+cd artemis-steam-deck
 git submodule update --init --recursive
 ```
 

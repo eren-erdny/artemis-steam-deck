@@ -1,7 +1,7 @@
 name: Steam Deck Flatpak
 
 # The Steam Deck fork uses the existing verified Flatpak job. Keep upstream
-# jobs for syncing, but skip other platforms and releases in this fork.
+# jobs for syncing, but publish only the verified Steam Deck bundle from main.
 
 # This workflow handles development builds with intelligent build skipping:
 # - Feature branches: Build artifacts, no releases (testing only)  
@@ -40,7 +40,7 @@ env:
   QT_VERSION_MACOS: '6.11.1'
   VIBERTEMIS_BUILD_COMMIT: ${{ github.sha }}
   VIBERTEMIS_UPDATE_CHANNEL: >-
-    ${{ github.repository == 'samelamin/vibertemis' &&
+    ${{ github.repository == 'eren-erdny/artemis-steam-deck' &&
         github.ref == 'refs/heads/main' && 'stable' || 'none' }}
   VIBERTEMIS_BUILD_SEQUENCE: 0
   VIBERTEMIS_APPLICATION_ID: com.artemis_desktop.Artemis
@@ -1536,7 +1536,7 @@ jobs:
         set -euo pipefail
         channel=none
         sequence=0
-        if [[ "$GITHUB_REPOSITORY" == "samelamin/vibertemis" &&
+        if [[ "$GITHUB_REPOSITORY" == "eren-erdny/artemis-steam-deck" &&
               "$GITHUB_REF" == "refs/heads/main" ]]; then
           channel=rolling
           sequence=$GITHUB_RUN_ID
@@ -1689,7 +1689,7 @@ jobs:
       group: steam-deck-rolling-publisher
       cancel-in-progress: false
     if: >-
-      github.repository == 'samelamin/vibertemis' &&
+      github.repository == 'eren-erdny/artemis-steam-deck' &&
       github.ref == 'refs/heads/main' &&
       needs.setup-version.outputs.should_build == 'true'
     env:
@@ -2154,7 +2154,7 @@ jobs:
           assert str(assets["artemis-steam-deck-bundle.tar.gz"]["id"]) == \
               os.environ["PUBLIC_ARCHIVE_ASSET_ID"]
           assert manifest["schema"] == 1
-          assert manifest["repository"] == "samelamin/vibertemis"
+          assert manifest["repository"] == "eren-erdny/artemis-steam-deck"
           assert manifest["application_id"] == "com.artemisdesktop.ArtemisDesktopDev"
           assert manifest["release_id"] == os.environ["RELEASE_ID"]
           assert manifest["build_sequence"] == os.environ["BUILD_SEQUENCE"]
@@ -2314,7 +2314,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    if: (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && needs.setup-version.outputs.should_build == 'true' && needs.setup-version.outputs.release_needed == 'true'  # Create releases only for a new version tag
+    if: (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && needs.setup-version.outputs.build_other_platforms == 'true' && needs.setup-version.outputs.release_needed == 'true'  # Create releases only for a new version tag
     
     steps:
     - name: Checkout

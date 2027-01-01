@@ -660,7 +660,7 @@ static RollingUpdateCandidate storageCandidate(const QByteArray &payload)
     candidate.releaseId = 24680;
     candidate.releaseLabel = QStringLiteral("steam-deck-latest");
     candidate.releasePage =
-        QUrl(QStringLiteral("https://github.com/samelamin/vibertemis/releases/tag/steam-deck-latest"));
+        QUrl(QStringLiteral("https://github.com/eren-erdny/artemis-steam-deck/releases/tag/steam-deck-latest"));
     candidate.releaseUpdatedAt = QDateTime::fromString(
         QStringLiteral("2026-07-23T10:00:00Z"), Qt::ISODate);
     candidate.sourceCommit = QString(40, QLatin1Char('b'));
@@ -674,9 +674,9 @@ static RollingUpdateCandidate storageCandidate(const QByteArray &payload)
     candidate.manifest.name = QStringLiteral("artemis-steam-deck-update.json");
     candidate.manifest.size = 512;
     candidate.manifest.apiUrl = QUrl(
-        QStringLiteral("https://api.github.com/repos/samelamin/vibertemis/releases/assets/11223"));
+        QStringLiteral("https://api.github.com/repos/eren-erdny/artemis-steam-deck/releases/assets/11223"));
     candidate.manifest.downloadUrl = QUrl(
-        QStringLiteral("https://github.com/samelamin/vibertemis/releases/download/"
+        QStringLiteral("https://github.com/eren-erdny/artemis-steam-deck/releases/download/"
                        "steam-deck-latest/artemis-steam-deck-update.json"));
     candidate.manifest.updatedAt = candidate.releaseUpdatedAt;
     candidate.manifest.sha256 = QByteArray(64, 'a');
@@ -684,7 +684,7 @@ static RollingUpdateCandidate storageCandidate(const QByteArray &payload)
     candidate.flatpak.name = QStringLiteral("artemis-steam-deck.flatpak");
     candidate.flatpak.size = static_cast<quint64>(payload.size());
     candidate.flatpak.apiUrl = QUrl(
-        QStringLiteral("https://api.github.com/repos/samelamin/vibertemis/releases/assets/13579"));
+        QStringLiteral("https://api.github.com/repos/eren-erdny/artemis-steam-deck/releases/assets/13579"));
     candidate.flatpak.downloadUrl = QUrl(
         QStringLiteral("https://github-releases.githubusercontent.com/asset/flatpak"));
     candidate.flatpak.updatedAt = candidate.releaseUpdatedAt;
@@ -698,11 +698,11 @@ static QByteArray validReleaseJson()
     return R"json({
       "id":"24680",
       "tag_name":"steam-deck-latest",
-      "html_url":"https://github.com/samelamin/vibertemis/releases/tag/steam-deck-latest",
+      "html_url":"https://github.com/eren-erdny/artemis-steam-deck/releases/tag/steam-deck-latest",
       "updated_at":"2026-07-23T10:00:00Z",
       "assets":[
-        {"id":"11223","name":"artemis-steam-deck-update.json","size":"512","url":"https://api.github.com/repos/samelamin/vibertemis/releases/assets/11223","browser_download_url":"https://github.com/samelamin/vibertemis/releases/download/steam-deck-latest/artemis-steam-deck-update.json","updated_at":"2026-07-23T10:00:00Z"},
-        {"id":"13579","name":"artemis-steam-deck.flatpak","size":"1048576","url":"https://api.github.com/repos/samelamin/vibertemis/releases/assets/13579","browser_download_url":"https://github-releases.githubusercontent.com/asset/flatpak","updated_at":"2026-07-23T10:00:00Z"}
+        {"id":"11223","name":"artemis-steam-deck-update.json","size":"512","url":"https://api.github.com/repos/eren-erdny/artemis-steam-deck/releases/assets/11223","browser_download_url":"https://github.com/eren-erdny/artemis-steam-deck/releases/download/steam-deck-latest/artemis-steam-deck-update.json","updated_at":"2026-07-23T10:00:00Z"},
+        {"id":"13579","name":"artemis-steam-deck.flatpak","size":"1048576","url":"https://api.github.com/repos/eren-erdny/artemis-steam-deck/releases/assets/13579","browser_download_url":"https://github-releases.githubusercontent.com/asset/flatpak","updated_at":"2026-07-23T10:00:00Z"}
       ]
     })json";
 }
@@ -711,7 +711,7 @@ static QByteArray validManifestJson()
 {
     return QStringLiteral(R"json({
       "schema":1,
-      "repository":"samelamin/vibertemis",
+      "repository":"eren-erdny/artemis-steam-deck",
       "application_id":"com.artemisdesktop.ArtemisDesktopDev",
       "source_commit":"%1",
       "build_sequence":"5678",
@@ -838,23 +838,23 @@ void AutoUpdateTest::rollingReleaseDoesNotMaskVersionedRelease()
 {
     const ReleaseVersionSelection selection = ReleaseVersionSelector::select(releases(R"json(
         [
-          {"tag_name":"steam-deck-latest","html_url":"https://github.com/samelamin/vibertemis/releases/tag/steam-deck-latest"},
-          {"tag_name":"v6.1.1","html_url":"https://github.com/samelamin/vibertemis/releases/tag/v6.1.1"}
+          {"tag_name":"steam-deck-latest","html_url":"https://github.com/eren-erdny/artemis-steam-deck/releases/tag/steam-deck-latest"},
+          {"tag_name":"v6.1.1","html_url":"https://github.com/eren-erdny/artemis-steam-deck/releases/tag/v6.1.1"}
         ]
     )json"));
 
     QVERIFY(selection.valid);
     QCOMPARE(selection.version, QStringLiteral("6.1.1"));
     QCOMPARE(selection.url,
-             QStringLiteral("https://github.com/samelamin/vibertemis/releases/tag/v6.1.1"));
+             QStringLiteral("https://github.com/eren-erdny/artemis-steam-deck/releases/tag/v6.1.1"));
 }
 
 void AutoUpdateTest::normalFirstReleaseIsSelected()
 {
     const ReleaseVersionSelection selection = ReleaseVersionSelector::select(releases(R"json(
         [
-          {"tag_name":"6.2.0","html_url":"https://github.com/samelamin/vibertemis/releases/tag/6.2.0"},
-          {"tag_name":"v6.1.1","html_url":"https://github.com/samelamin/vibertemis/releases/tag/v6.1.1"}
+          {"tag_name":"6.2.0","html_url":"https://github.com/eren-erdny/artemis-steam-deck/releases/tag/6.2.0"},
+          {"tag_name":"v6.1.1","html_url":"https://github.com/eren-erdny/artemis-steam-deck/releases/tag/v6.1.1"}
         ]
     )json"));
 
@@ -897,7 +897,7 @@ void AutoUpdateTest::releaseWithoutUrlHasNoSelection()
 void AutoUpdateTest::developmentPrereleaseIsSelected()
 {
     const ReleaseVersionSelection selection = ReleaseVersionSelector::select(releases(R"json(
-        [{"tag_name":"v6.2.0-dev.3","html_url":"https://github.com/samelamin/vibertemis/releases/tag/v6.2.0-dev.3"}]
+        [{"tag_name":"v6.2.0-dev.3","html_url":"https://github.com/eren-erdny/artemis-steam-deck/releases/tag/v6.2.0-dev.3"}]
     )json"));
 
     QVERIFY(selection.valid);
@@ -1158,16 +1158,16 @@ void AutoUpdateTest::rollingParserAcceptsExactReleaseAndManifest()
     QCOMPARE(release.value.releaseId, quint64(24680));
     QCOMPARE(release.value.releaseLabel, QStringLiteral("steam-deck-latest"));
     QCOMPARE(release.value.releasePage,
-             QUrl(QStringLiteral("https://github.com/samelamin/vibertemis/releases/tag/steam-deck-latest")));
+             QUrl(QStringLiteral("https://github.com/eren-erdny/artemis-steam-deck/releases/tag/steam-deck-latest")));
     QCOMPARE(release.value.releaseUpdatedAt.toUTC(),
              QDateTime::fromString(QStringLiteral("2026-07-23T10:00:00Z"), Qt::ISODate).toUTC());
     QCOMPARE(release.value.manifest.id, quint64(11223));
     QCOMPARE(release.value.manifest.name, QStringLiteral("artemis-steam-deck-update.json"));
     QCOMPARE(release.value.manifest.size, quint64(512));
     QCOMPARE(release.value.manifest.apiUrl,
-             QUrl(QStringLiteral("https://api.github.com/repos/samelamin/vibertemis/releases/assets/11223")));
+             QUrl(QStringLiteral("https://api.github.com/repos/eren-erdny/artemis-steam-deck/releases/assets/11223")));
     QCOMPARE(release.value.manifest.downloadUrl,
-             QUrl(QStringLiteral("https://github.com/samelamin/vibertemis/releases/download/steam-deck-latest/artemis-steam-deck-update.json")));
+             QUrl(QStringLiteral("https://github.com/eren-erdny/artemis-steam-deck/releases/download/steam-deck-latest/artemis-steam-deck-update.json")));
     QCOMPARE(release.value.manifest.sha256, QByteArray());
 
     const UpdateResult<RollingUpdateCandidate> candidate =
@@ -1181,7 +1181,7 @@ void AutoUpdateTest::rollingParserAcceptsExactReleaseAndManifest()
     QCOMPARE(candidate.value.flatpak.size, quint64(1048576));
     QCOMPARE(candidate.value.flatpak.sha256, FlatpakDigest.toLatin1());
     QCOMPARE(candidate.value.flatpak.apiUrl,
-             QUrl(QStringLiteral("https://api.github.com/repos/samelamin/vibertemis/releases/assets/13579")));
+             QUrl(QStringLiteral("https://api.github.com/repos/eren-erdny/artemis-steam-deck/releases/assets/13579")));
     QCOMPARE(candidate.value.flatpak.downloadUrl,
              QUrl(QStringLiteral("https://github-releases.githubusercontent.com/asset/flatpak")));
     QCOMPARE(candidate.value.publishedAt.toUTC(),
@@ -1209,19 +1209,19 @@ void AutoUpdateTest::rollingParserRejectsInvalidReleaseAndManifest_data()
     QTest::newRow("wrong release tag")
         << replaceOnce(validReleaseJson(), "steam-deck-latest", "Steam-Deck-Latest") << validManifestJson() << true;
     QTest::newRow("duplicate Flatpak asset")
-        << replaceOnce(validReleaseJson(), "\n      ]\n    }", ",{\"id\":\"13580\",\"name\":\"artemis-steam-deck.flatpak\",\"size\":\"1\",\"url\":\"https://api.github.com/repos/samelamin/vibertemis/releases/assets/13580\",\"browser_download_url\":\"https://github-releases.githubusercontent.com/asset/duplicate\",\"updated_at\":\"2026-07-23T10:00:00Z\"}\n      ]\n    }") << validManifestJson() << true;
+        << replaceOnce(validReleaseJson(), "\n      ]\n    }", ",{\"id\":\"13580\",\"name\":\"artemis-steam-deck.flatpak\",\"size\":\"1\",\"url\":\"https://api.github.com/repos/eren-erdny/artemis-steam-deck/releases/assets/13580\",\"browser_download_url\":\"https://github-releases.githubusercontent.com/asset/duplicate\",\"updated_at\":\"2026-07-23T10:00:00Z\"}\n      ]\n    }") << validManifestJson() << true;
     QTest::newRow("missing manifest asset")
         << replaceOnce(validReleaseJson(), "artemis-steam-deck-update.json", "other.json") << validManifestJson() << true;
     QTest::newRow("foreign API repository")
-        << replaceOnce(validReleaseJson(), "samelamin/vibertemis/releases/assets/11223", "evil/vibertemis/releases/assets/11223") << validManifestJson() << true;
+        << replaceOnce(validReleaseJson(), "eren-erdny/artemis-steam-deck/releases/assets/11223", "evil/vibertemis/releases/assets/11223") << validManifestJson() << true;
     QTest::newRow("API endpoint is not an asset")
         << replaceOnce(validReleaseJson(), "releases/assets/11223", "issues/1") << validManifestJson() << true;
     QTest::newRow("API asset ID does not bind")
         << replaceOnce(validReleaseJson(), "assets/11223", "assets/11224") << validManifestJson() << true;
     QTest::newRow("API and download URLs cannot swap")
-        << replaceOnce(validReleaseJson(), "https://api.github.com/repos/samelamin/vibertemis/releases/assets/11223", "https://github.com/samelamin/vibertemis/releases/download/steam-deck-latest/artemis-steam-deck-update.json") << validManifestJson() << true;
+        << replaceOnce(validReleaseJson(), "https://api.github.com/repos/eren-erdny/artemis-steam-deck/releases/assets/11223", "https://github.com/eren-erdny/artemis-steam-deck/releases/download/steam-deck-latest/artemis-steam-deck-update.json") << validManifestJson() << true;
     QTest::newRow("non HTTPS")
-        << replaceOnce(validReleaseJson(), "https://github.com/samelamin/vibertemis/releases/tag", "http://github.com/samelamin/vibertemis/releases/tag") << validManifestJson() << true;
+        << replaceOnce(validReleaseJson(), "https://github.com/eren-erdny/artemis-steam-deck/releases/tag", "http://github.com/eren-erdny/artemis-steam-deck/releases/tag") << validManifestJson() << true;
     QTest::newRow("URL user info")
         << replaceOnce(validReleaseJson(), "https://github-releases.githubusercontent.com/asset/flatpak", "https://user@github-releases.githubusercontent.com/asset/flatpak") << validManifestJson() << true;
     QTest::newRow("URL query")
@@ -1247,7 +1247,9 @@ void AutoUpdateTest::rollingParserRejectsInvalidReleaseAndManifest_data()
     QTest::newRow("unknown manifest schema")
         << validReleaseJson() << replaceOnce(validManifestJson(), "\"schema\":1", "\"schema\":2") << false;
     QTest::newRow("foreign manifest repository")
-        << validReleaseJson() << replaceOnce(validManifestJson(), "samelamin/vibertemis", "evil/vibertemis") << false;
+        << validReleaseJson() << replaceOnce(validManifestJson(), "eren-erdny/artemis-steam-deck", "evil/vibertemis") << false;
+    QTest::newRow("upstream manifest cannot update the fork")
+        << validReleaseJson() << replaceOnce(validManifestJson(), "eren-erdny/artemis-steam-deck", "samelamin/vibertemis") << false;
     QTest::newRow("bad application ID")
         << validReleaseJson() << replaceOnce(validManifestJson(), "com.artemisdesktop.ArtemisDesktopDev", "com.example.Artemis") << false;
     QTest::newRow("abbreviated commit")
@@ -1309,7 +1311,7 @@ void AutoUpdateTest::rollingParserDetectsCapturedIdentityChanges()
     }
     const QList<QPair<QByteArray, QByteArray>> manifestChanges = {
         qMakePair(QByteArray("\"schema\":1"), QByteArray("\"schema\":2")),
-        qMakePair(QByteArray("samelamin/vibertemis"), QByteArray("evil/vibertemis")),
+        qMakePair(QByteArray("eren-erdny/artemis-steam-deck"), QByteArray("evil/vibertemis")),
         qMakePair(QByteArray("com.artemisdesktop.ArtemisDesktopDev"), QByteArray("com.example.Artemis")),
         qMakePair(RollingCommit.toLatin1(), TagCommit.toLatin1()),
         qMakePair(QByteArray("\"5678\""), QByteArray("\"5679\"")),
@@ -1412,7 +1414,7 @@ void AutoUpdateTest::rollingCompareUrlIsSmallAndApproved()
     const QString head(40, QLatin1Char('b'));
     const QUrl compare = RollingUpdateParser::compareUrl(base, head);
     QCOMPARE(compare.toString(),
-             QStringLiteral("https://api.github.com/repos/samelamin/vibertemis/compare/")
+             QStringLiteral("https://api.github.com/repos/eren-erdny/artemis-steam-deck/compare/")
              + base + QStringLiteral("...") + head + QStringLiteral("?per_page=1&page=2"));
     QVERIFY(RollingUpdateParser::isApprovedUrl(compare));
 
@@ -1421,11 +1423,11 @@ void AutoUpdateTest::rollingCompareUrlIsSmallAndApproved()
     otherQuery.setQuery(QStringLiteral("per_page=100"));
     QVERIFY(!RollingUpdateParser::isApprovedUrl(otherQuery));
     QVERIFY(!RollingUpdateParser::isApprovedUrl(QUrl(
-        QStringLiteral("https://api.github.com/repos/samelamin/vibertemis/releases?per_page=1&page=2"))));
+        QStringLiteral("https://api.github.com/repos/eren-erdny/artemis-steam-deck/releases?per_page=1&page=2"))));
     QVERIFY(!RollingUpdateParser::isApprovedUrl(QUrl(
         QStringLiteral("https://api.github.com/repos/someone/else/compare/a...b?per_page=1&page=2"))));
     QVERIFY(!RollingUpdateParser::isApprovedUrl(QUrl(
-        QStringLiteral("https://github.com/samelamin/vibertemis/releases?per_page=1&page=2"))));
+        QStringLiteral("https://github.com/eren-erdny/artemis-steam-deck/releases?per_page=1&page=2"))));
 }
 
 void AutoUpdateTest::rollingParserRequiresNewerSequence()
@@ -1798,7 +1800,7 @@ void AutoUpdateTest::pendingUpdateRecord()
         hostileCandidate.value(QStringLiteral("manifest")).toObject();
     hostileManifest.insert(
         QStringLiteral("api_url"),
-        QStringLiteral("https://api.github.com:444/repos/samelamin/vibertemis/"
+        QStringLiteral("https://api.github.com:444/repos/eren-erdny/artemis-steam-deck/"
                        "releases/assets/11223"));
     hostileCandidate.insert(QStringLiteral("manifest"), hostileManifest);
     hostile.insert(QStringLiteral("candidate"), hostileCandidate);
@@ -1864,18 +1866,18 @@ void AutoUpdateTest::pendingUpdateRejectsHostileCandidate_data()
         << QStringLiteral("not-the-rolling-tag") << false;
     QTest::newRow("release page path")
         << QString() << QStringLiteral("release_page")
-        << QStringLiteral("https://github.com/samelamin/vibertemis/releases/other")
+        << QStringLiteral("https://github.com/eren-erdny/artemis-steam-deck/releases/other")
         << false;
     QTest::newRow("manifest name")
         << QStringLiteral("manifest") << QStringLiteral("name")
         << QStringLiteral("replacement.json") << false;
     QTest::newRow("manifest API path")
         << QStringLiteral("manifest") << QStringLiteral("api_url")
-        << QStringLiteral("https://api.github.com/repos/samelamin/vibertemis/releases/assets/999")
+        << QStringLiteral("https://api.github.com/repos/eren-erdny/artemis-steam-deck/releases/assets/999")
         << false;
     QTest::newRow("manifest GitHub download path")
         << QStringLiteral("manifest") << QStringLiteral("download_url")
-        << QStringLiteral("https://github.com/samelamin/vibertemis/releases/other.json")
+        << QStringLiteral("https://github.com/eren-erdny/artemis-steam-deck/releases/other.json")
         << false;
     QTest::newRow("manifest unapproved CDN")
         << QStringLiteral("manifest") << QStringLiteral("download_url")
@@ -1885,11 +1887,11 @@ void AutoUpdateTest::pendingUpdateRejectsHostileCandidate_data()
         << QStringLiteral("replacement.flatpak") << false;
     QTest::newRow("Flatpak API path")
         << QStringLiteral("flatpak") << QStringLiteral("api_url")
-        << QStringLiteral("https://api.github.com/repos/samelamin/vibertemis/releases/assets/999")
+        << QStringLiteral("https://api.github.com/repos/eren-erdny/artemis-steam-deck/releases/assets/999")
         << false;
     QTest::newRow("Flatpak GitHub download path")
         << QStringLiteral("flatpak") << QStringLiteral("download_url")
-        << QStringLiteral("https://github.com/samelamin/vibertemis/releases/not-an-asset")
+        << QStringLiteral("https://github.com/eren-erdny/artemis-steam-deck/releases/not-an-asset")
         << false;
     QTest::newRow("Flatpak deceptive CDN")
         << QStringLiteral("flatpak") << QStringLiteral("download_url")
@@ -3372,7 +3374,7 @@ void AutoUpdateTest::desktopPortalTimeoutAndCleanup()
 void AutoUpdateTest::boundedNetwork()
 {
     QVERIFY(AutoUpdateChecker::isApprovedRedirect(
-        QUrl(QStringLiteral("https://api.github.com/repos/samelamin/vibertemis/releases/tags/steam-deck-latest"))));
+        QUrl(QStringLiteral("https://api.github.com/repos/eren-erdny/artemis-steam-deck/releases/tags/steam-deck-latest"))));
     QVERIFY(AutoUpdateChecker::isApprovedRedirect(
         QUrl(QStringLiteral("https://objects.githubusercontent.com/github-production-release-asset/file"))));
     QVERIFY(AutoUpdateChecker::isApprovedRedirect(
@@ -3381,7 +3383,7 @@ void AutoUpdateTest::boundedNetwork()
     QVERIFY(!AutoUpdateChecker::isApprovedRedirect(
         QUrl(QStringLiteral("https://example.com/update"))));
     QVERIFY(!AutoUpdateChecker::isApprovedRedirect(
-        QUrl(QStringLiteral("https://api.github.com/repos/samelamin/vibertemis"
+        QUrl(QStringLiteral("https://api.github.com/repos/eren-erdny/artemis-steam-deck"
                             "?token=surprise"))));
     QCOMPARE(AutoUpdateChecker::maximumRedirects(), 5);
     QCOMPARE(AutoUpdateChecker::jsonResponseLimit(), qint64(1024 * 1024));
@@ -3641,7 +3643,7 @@ void AutoUpdateTest::boundedNetwork()
     for (int index = 0; index < 6; ++index) {
         NetworkScript redirect = networkScript(QByteArray(), 302);
         redirect.redirect = QUrl(
-            QStringLiteral("https://api.github.com/repos/samelamin/vibertemis/"
+            QStringLiteral("https://api.github.com/repos/eren-erdny/artemis-steam-deck/"
                            "releases/tags/steam-deck-latest"));
         redirectNetwork.enqueue(redirect);
     }

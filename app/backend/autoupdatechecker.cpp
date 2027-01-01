@@ -17,11 +17,11 @@
 namespace {
 
 const char RollingReleaseUrl[] =
-    "https://api.github.com/repos/samelamin/vibertemis/releases/tags/steam-deck-latest";
+    "https://api.github.com/repos/eren-erdny/artemis-steam-deck/releases/tags/steam-deck-latest";
 const char RollingTagReferenceUrl[] =
-    "https://api.github.com/repos/samelamin/vibertemis/git/ref/tags/steam-deck-latest";
+    "https://api.github.com/repos/eren-erdny/artemis-steam-deck/git/ref/tags/steam-deck-latest";
 const char GitTagObjectPrefix[] =
-    "https://api.github.com/repos/samelamin/vibertemis/git/tags/";
+    "https://api.github.com/repos/eren-erdny/artemis-steam-deck/git/tags/";
 const qint64 JsonLimit = 1024 * 1024;
 const qint64 ManifestLimit = 64 * 1024;
 const int RedirectLimit = 5;
@@ -471,7 +471,7 @@ void AutoUpdateChecker::checkNow()
 void AutoUpdateChecker::beginStableCheck()
 {
     issueRequest(
-        QUrl(QStringLiteral("https://api.github.com/repos/samelamin/vibertemis/releases")),
+        QUrl(QStringLiteral("https://api.github.com/repos/eren-erdny/artemis-steam-deck/releases")),
         StableReleases, JsonLimit);
 }
 

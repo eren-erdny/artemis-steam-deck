@@ -75,7 +75,7 @@ def main() -> int:
         },
         "published_at": published_at,
         "release_id": release_id,
-        "repository": "samelamin/vibertemis",
+        "repository": "eren-erdny/artemis-steam-deck",
         "schema": 1,
         "source_commit": options.source_commit,
         "tag": "steam-deck-latest",

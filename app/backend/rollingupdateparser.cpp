@@ -11,7 +11,7 @@
 
 namespace {
 
-const char Repository[] = "samelamin/vibertemis";
+const char Repository[] = "eren-erdny/artemis-steam-deck";
 const char ApplicationId[] = "com.artemisdesktop.ArtemisDesktopDev";
 const char RollingTag[] = "steam-deck-latest";
 const char ManifestName[] = "artemis-steam-deck-update.json";
