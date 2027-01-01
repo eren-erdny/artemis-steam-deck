@@ -95,6 +95,7 @@ def run_documented_first_install(script, archive, root):
         "test -n \"$output\"\n"
         "cp \"$FIXTURE_ARCHIVE\" \"$output\"\n",
         encoding="utf-8",
+        newline="\n",
     )
     fake_curl.chmod(0o755)
 
@@ -104,13 +105,14 @@ def run_documented_first_install(script, archive, root):
     fake_sha256sum = fake_bin / "sha256sum"
     checksum_arguments = (
         '"$@"'
-        if Path(checksum_program).name == "sha256sum"
+        if Path(checksum_program).stem == "sha256sum"
         else '-a 256 "$@"'
     )
     fake_sha256sum.write_text(
         "#!/usr/bin/env bash\n"
-        f'exec "{checksum_program}" {checksum_arguments}\n',
+        f'exec "{Path(checksum_program).as_posix()}" {checksum_arguments}\n',
         encoding="utf-8",
+        newline="\n",
     )
     fake_sha256sum.chmod(0o755)
 
@@ -119,6 +121,7 @@ def run_documented_first_install(script, archive, root):
         "#!/usr/bin/env bash\n"
         "printf '%s\n' \"$*\" >> \"$FLATPAK_MARKER\"\n",
         encoding="utf-8",
+        newline="\n",
     )
     fake_flatpak.chmod(0o755)
 
@@ -128,9 +131,16 @@ def run_documented_first_install(script, archive, root):
         "FIXTURE_ARCHIVE": str(archive),
         "FLATPAK_MARKER": str(marker),
     }
+    # Git for Windows prepends its real curl at startup. Restore the fixture
+    # path inside Bash and fail closed before running the documented script.
+    prelude = (
+        'export PATH="$PWD/bin:/usr/bin:/bin"\n'
+        '[[ "$(command -v curl)" == "$PWD/bin/curl" && '
+        '"$(command -v flatpak)" == "$PWD/bin/flatpak" ]] || exit 127\n'
+    )
+    # Text-mode stdin on Windows changes shell continuations to backslash-CRLF.
     result = subprocess.run(
-        ["bash", "--noprofile", "--norc"],
-        input=script,
+        ["bash", "--noprofile", "--norc", "-c", prelude + script],
         cwd=root,
         env=environment,
         capture_output=True,
